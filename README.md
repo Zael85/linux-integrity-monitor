@@ -3,8 +3,10 @@
 Script desenvolvido em **Python** para vigiar arquivos críticos no Linux e detectar alterações não autorizadas em tempo real usando criptografia **SHA-256**.
 
 ## Objetivo
-Criei este projeto para colocar em prática conceitos de defesa cibernética e observabilidade. A ideia é simular o monitoramento de arquivos sensíveis de um servidor Linux: se alguém alterar, criar ou apagar um arquivo dentro da pasta protegida, o script identifica a mudança na hora e registra o evento em formato **JSON** (padrão que estou estudando para enviar logs ao **Datadog e a outros sistemas de trabalho na rede**).
-
+Desenvolver uma solução agnóstica de monitoramento de arquivos em Linux para aplicar conceitos de defesa cibernética e observabilidade.
+Como funciona na prática:
+• Detecção em tempo real: Monitora diretórios sensíveis para identificar criações, alterações ou exclusões de arquivos.
+• Compatibilidade universal (JSON): Gera logs estruturados em formato padrão de mercado, prontos para serem ingeridos por qualquer ferramenta de análise, SIEM ou observabilidade (como Datadog, Elastic, Splunk ou Wazuh).
 ## Funcionamento
 - **Baseline com SHA-256:** Ao iniciar, o script calcula o hash de cada arquivo da pasta monitorada para ter uma referência segura.
 - **Verificação contínua:** A cada 3 segundos, compara os hashes atuais com o baseline inicial.
