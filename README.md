@@ -27,15 +27,14 @@ Como funciona na prática:
 
 3. Com o terminal rodando, abra a pasta `./arquivos_criticos` que será criada automaticamente e modifique ou apague o arquivo `config_servidor.conf` para ver o alerta disparando.
 
-## Próximos passos
-- [ ] Adicionar envio automático de alertas via Webhook (Discord/Slack).
-- [ ] Conectar a leitura do `security_alerts.json` diretamente com um agente do Datadog.
-
 ## Exemplo de saída no terminal
 
 ```text
 🛡️ Iniciando Monitor de Integridade (FIM) na pasta: ./arquivos_criticos
 [✓] Baseline criado com 1 arquivo(s). Monitorando alterações...
 
-[HIGH] 2026-12-11T18:12:09.851011 | MODIFICADO: ./arquivos_criticos\config_servidor.conf (Hash alterado! Novo SHA256: 64ab9093dbc0fd07...)
+[HIGH] 2026-12-11T18:12:09.851011 | MODIFICADO: ./arquivos_criticos/config_servidor.conf (Hash alterado! Novo SHA256: 64ab9093dbc0fd07...)
 ```
+## Próximos passos
+- [ ] Adicionar envio automático de alertas via Webhook (Discord/Slack).
+- [ ] Integrar a leitura do security_alerts.json com coletores de logs (como Datadog Agent, Filebeat ou Wazuh).
