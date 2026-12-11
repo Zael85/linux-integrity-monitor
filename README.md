@@ -28,3 +28,12 @@ Criei este projeto para colocar em prática conceitos de defesa cibernética e o
 ## Próximos passos
 - [ ] Adicionar envio automático de alertas via Webhook (Discord/Slack).
 - [ ] Conectar a leitura do `security_alerts.json` diretamente com um agente do Datadog.
+
+## Exemplo de saída no terminal
+
+```text
+🛡️ Iniciando Monitor de Integridade (FIM) na pasta: ./arquivos_criticos
+[✓] Baseline criado com 1 arquivo(s). Monitorando alterações...
+
+[HIGH] 2026-12-11T18:12:09.851011 | MODIFICADO: ./arquivos_criticos\config_servidor.conf (Hash alterado! Novo SHA256: 64ab9093dbc0fd07...)
+```
