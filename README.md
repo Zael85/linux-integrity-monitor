@@ -1,26 +1,30 @@
 # 🛡️ Linux File Integrity Monitor (FIM)
 
-Ferramenta de defesa cibernética desenvolvida em **Python** para monitorar a integridade de arquivos críticos em sistemas Linux em tempo real, utilizando criptografia **SHA-256** e exportação de logs estruturados em **JSON** para integração com ferramentas de observabilidade e SIEM (como **Datadog**).
+Script desenvolvido em **Python** para vigiar arquivos críticos no Linux e detectar alterações não autorizadas em tempo real usando criptografia **SHA-256**.
 
-## 🎯 Objetivo & Contexto de Segurança
-Em ambientes corporativos (Blue Team / SOC), invasores costumam alterar arquivos de configuração ou inserir *backdoors* silenciosamente. Este monitor cria uma linha de base (*baseline*) criptográfica e dispara alertas imediatos caso qualquer arquivo sofra modificação não autorizada, criação suspeita ou exclusão.
+## Objetivo
+Criei este projeto para colocar em prática conceitos de defesa cibernética e observabilidade. A ideia é simular o monitoramento de arquivos sensíveis de um servidor Linux: se alguém alterar, criar ou apagar um arquivo dentro da pasta protegida, o script identifica a mudança na hora e registra o evento em formato **JSON** (padrão que estou estudando para enviar logs ao **Datadog**).
 
-## ⚙️ Como funciona por dentro
-- **Hashing Criptográfico (`SHA-256`):** Cada arquivo gera uma "impressão digital" única. Se uma única letra do arquivo mudar, o hash muda completamente.
-- **Monitoramento Contínuo:** Compara o estado atual do diretório com o *baseline* inicial a cada 3 segundos.
-- **Logs Estruturados (`JSON`):** Grava os incidentes em `security_alerts.json` com nível de severidade (`HIGH` / `MEDIUM`) e carimbo de data/hora (`ISO 8601`), padrão exigido por plataformas como **Datadog** e **Splunk**.
+## Funcionamento
+- **Baseline com SHA-256:** Ao iniciar, o script calcula o hash de cada arquivo da pasta monitorada para ter uma referência segura.
+- **Verificação contínua:** A cada 3 segundos, compara os hashes atuais com o baseline inicial.
+- **Registro de incidentes:** Qualquer alteração gera um alerta no terminal e salva os detalhes no arquivo `security_alerts.json`.
 
-## 🚀 Como executar na sua máquina
+## Como testar
 
-1. Clone o repositório:
+1. Clone o repositório e entre na pasta:
    ```bash
-   git clone https://github.com/Zael85/linux-integrity-monitor.git
+   git clone https://github.com
    cd linux-integrity-monitor
    ```
 
-2. Execute o monitor (utiliza apenas bibliotecas nativas do Python 3, sem precisar instalar pacotes externos):
+2. Execute o monitor:
    ```bash
    python3 monitor.py
    ```
 
-3. **Teste na prática:** Com o terminal rodando, abra a pasta `./arquivos_criticos` que será criada automaticamente e altere, crie ou apague um arquivo para ver o alerta de segurança disparando em tempo real.
+3. Com o terminal rodando, abra a pasta `./arquivos_criticos` que será criada automaticamente e modifique ou apague o arquivo `config_servidor.conf` para ver o alerta disparando.
+
+## Próximos passos
+- [ ] Adicionar envio automático de alertas via Webhook (Discord/Slack).
+- [ ] Conectar a leitura do `security_alerts.json` diretamente com um agente do Datadog.
