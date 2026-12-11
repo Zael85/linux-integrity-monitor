@@ -14,7 +14,7 @@ Criei este projeto para colocar em prática conceitos de defesa cibernética e o
 
 1. Clone o repositório e entre na pasta:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/Zael85/linux-integrity-monitor.git
    cd linux-integrity-monitor
    ```
 
