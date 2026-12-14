@@ -37,4 +37,4 @@ Como funciona na prática:
 ```
 ## Próximos passos
 - [ ] Adicionar envio automático de alertas via Webhook (Discord/Slack).
-- [ ] Integrar a leitura do security_alerts.json com coletores de logs (como Datadog Agent, Filebeat ou Wazuh).
+- [ ] Integrar a leitura do security_alerts.json com coletores de logs).
