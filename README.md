@@ -14,18 +14,25 @@ Como funciona na prática:
 
 ## Como testar
 
+### Opção 1: Teste rápido pelo navegador (GitHub Codespaces)
+1. No topo deste repositório, clique no botão verde **`<> Code`** > aba **`Codespaces`** > **`Create codespace on main`**.
+2. Quando o terminal carregar na parte inferior, execute o monitor:
+   ```bash
+   python3 monitor.py
+   ```
+3. O script criará automaticamente a pasta `./arquivos_criticos` com o arquivo `config_servidor.conf` e registrará o *baseline* SHA-256.
+4. No menu lateral esquerdo, abra `arquivos_criticos/config_servidor.conf` e altere qualquer valor (por exemplo, mude `ALLOW_ROOT=no` para `ALLOW_ROOT=yes`).
+5. **Resultado:** Em até 3 segundos, o terminal disparará um alerta `[HIGH] MODIFICADO` e criará o arquivo `security_alerts.json` com o log estruturado do incidente.
+6. Para encerrar o monitoramento, clique no terminal e pressione **`Ctrl + C`**.
+
+### Opção 2: Direto no terminal Linux
 1. Clone o repositório e entre na pasta:
    ```bash
    git clone https://github.com/Zael85/linux-integrity-monitor.git
    cd linux-integrity-monitor
    ```
+2. Execute o monitor (`python3 monitor.py`) e modifique ou apague o arquivo `./arquivos_criticos/config_servidor.conf` para ver o alerta disparando.
 
-2. Execute o monitor:
-   ```bash
-   python3 monitor.py
-   ```
-
-3. Com o terminal rodando, abra a pasta `./arquivos_criticos` que será criada automaticamente e modifique ou apague o arquivo `config_servidor.conf` para ver o alerta disparando.
 
 ## Exemplo de saída no terminal
 
