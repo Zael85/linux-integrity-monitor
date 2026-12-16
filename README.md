@@ -1,6 +1,68 @@
 # 🛡️ Linux File Integrity Monitor (FIM)
 
 Script desenvolvido em **Python** para vigiar arquivos críticos no Linux e detectar alterações não autorizadas em tempo real usando criptografia **SHA-256**.
+<details>
+<summary>🇺🇸 <b>English Version (Click to expand)</b></summary>
+
+<br>
+
+**Goal:** Develop an agnostic Linux file integrity monitoring solution to apply cyber defense and observability concepts.  
+**How it works:** Real-time detection. Monitors sensitive directories to identify file creations, modifications, or deletions.  
+**Universal Compatibility (JSON):** Generates industry-standard structured logs, ready to be ingested by any analysis, SIEM, or observability tool (such as Datadog, Elastic, Splunk, or Wazuh).
+
+## How it works
+- **SHA-256 Baseline:** On startup, the script calculates the hash of each file in the monitored folder to establish a secure reference.
+- **Continuous Verification:** Every 3 seconds, it compares current hashes against the initial baseline.
+- **Incident Logging:** Any modification triggers a terminal alert and saves the details to `security_alerts.json`.
+
+## How to test
+
+### 🧪 Quick Test Scenario (Try it yourself)
+
+Want to see the monitor in action in under a minute? Follow this simple challenge:
+
+1. **Start the monitor** with `python3 monitor.py` (it will automatically create `./arquivos_criticos/config_servidor.conf` with its initial SHA-256 hash).
+2. **Modify a single line** inside `config_servidor.conf` (e.g., change `ALLOW_ROOT=no` to `ALLOW_ROOT=yes`).
+3. **Wait 3 seconds** and open the generated **`security_alerts.json`** file.
+
+> **Challenge:** Can you identify from `security_alerts.json` which file was altered and see how its SHA-256 hash changed?
+
+### Option 1: Quick test in the browser (GitHub Codespaces)
+1. At the top of this repository, click the green **`<> Code`** button > **`Codespaces`** tab > **`Create codespace on main`**.
+2. Once the terminal loads at the bottom, run the monitor:
+   ```bash
+   python3 monitor.py
+   ```
+3. The script will automatically create the `./arquivos_criticos` folder with `config_servidor.conf` and record the SHA-256 *baseline*.
+4. In the left sidebar, open `arquivos_criticos/config_servidor.conf` and change any value (for example, change `ALLOW_ROOT=no` to `ALLOW_ROOT=yes`).
+5. **Result:** Within 3 seconds, the terminal will trigger a `[HIGH] MODIFICADO` alert and create the `security_alerts.json` file with the structured incident log.
+6. To stop monitoring, click in the terminal and press **`Ctrl + C`**.
+
+### Option 2: Directly in a Linux terminal
+1. Clone the repository and enter the folder:
+   ```bash
+   git clone https://github.com
+   cd linux-integrity-monitor
+   ```
+2. Run the monitor (`python3 monitor.py`) and modify or delete `./arquivos_criticos/config_servidor.conf` to see the alert trigger.
+
+## Terminal Output Example
+
+```text
+🛡️ Iniciando Monitor de Integridade (FIM) na pasta: ./arquivos_criticos
+[✓] Baseline criado com 1 arquivo(s). Monitorando alterações...
+
+[HIGH] 2026-12-11T18:12:09.851011 | MODIFICADO: ./arquivos_criticos/config_servidor.conf (Hash alterado! Novo SHA256: 64ab9093dbc0fd07...)
+```
+
+## Next Steps
+- [ ] Add automated alert notifications via Webhook (Discord/Slack).
+- [ ] Integrate `security_alerts.json` ingestion with log collectors.
+
+---
+
+</details>
+
 
 ## Objetivo
 Desenvolver uma solução agnóstica de monitoramento de arquivos em Linux para aplicar conceitos de defesa cibernética e observabilidade.
