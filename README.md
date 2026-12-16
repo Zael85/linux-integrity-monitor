@@ -13,6 +13,15 @@ Como funciona na prática:
 - **Registro de incidentes:** Qualquer alteração gera um alerta no terminal e salva os detalhes no arquivo `security_alerts.json`.
 
 ## Como testar
+### 🧪 Cenário de Teste Rápido (Teste você mesmo)
+
+Quer ver o monitor funcionando em menos de um minuto? Siga este desafio simples:
+
+1. **Inicie o monitoramento** com `python3 monitor.py` (ele criará automaticamente `./arquivos_criticos/config_servidor.conf` com o hash SHA-256 inicial).
+2. **Altere uma única linha** dentro de `config_servidor.conf` (ex.: mude `ALLOW_ROOT=no` para `ALLOW_ROOT=yes`).
+3. **Aguarde 3 segundos** e abra o arquivo **`security_alerts.json`** que será gerado na pasta.
+
+> **Desafio:** Você consegue identificar pelo `security_alerts.json` qual arquivo foi alterado e ver como o hash SHA-256 dele mudou?
 
 ### Opção 1: Teste rápido pelo navegador (GitHub Codespaces)
 1. No topo deste repositório, clique no botão verde **`<> Code`** > aba **`Codespaces`** > **`Create codespace on main`**.
@@ -32,7 +41,6 @@ Como funciona na prática:
    cd linux-integrity-monitor
    ```
 2. Execute o monitor (`python3 monitor.py`) e modifique ou apague o arquivo `./arquivos_criticos/config_servidor.conf` para ver o alerta disparando.
-
 
 ## Exemplo de saída no terminal
 
