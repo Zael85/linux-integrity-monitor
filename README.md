@@ -114,4 +114,4 @@ Quer ver o monitor funcionando em menos de um minuto? Siga este desafio simples:
 ```
 ## Próximos passos
 - [ ] Adicionar envio automático de alertas via Webhook (Discord/Slack).
-- [ ] Integrar a leitura do security_alerts.json com coletores de logs).
+- [ ] Integrar a leitura do security_alerts.json com coletores de logs)
